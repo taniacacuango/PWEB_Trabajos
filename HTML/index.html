@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /> 
+  <title>17 Airlines – Reserva de vuelos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Conectamos el CSS -->
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">✈️ 17 Airlines</div>
+  </header>
+
+  <main class="contenedor">
+    <!-- FORMULARIO PRINCIPAL -->
+    <section aria-label="Formulario de reserva">
+      <h1>Reserva tu vuelo</h1>
+
+      <form id="formReserva">
+        <!-- Tipo de vuelo -->
+        <div class="campo">
+          <label for="tipo">Tipo de vuelo</label>
+          <select id="tipo" name="tipo" required>
+            <option value="ida">Solo ida</option>
+            <option value="idaVuelta">Ida y vuelta</option>
+          </select>
+        </div>
+
+		  <!-- Pasajeros -->
+<div class="grid-2">
+  <div class="campo">
+    <label for="adultos">Adultos</label>
+    <input id="adultos" name="adultos" type="number" min="1" max="10" value="1" required />
+  </div>
+  <div class="campo">
+    <label for="ninos">Niños</label>
+    <input id="ninos" name="ninos" type="number" min="0" max="10" value="0" />
+  </div>
+</div>
+        <!-- Origen / Destino -->
+        <div class="grid-2">
+          <div class="campo">
+            <label for="origen">De</label>
+            <input id="origen" name="origen" type="text" placeholder="Ej: Quito" required />
+          </div>
+          <div class="campo">
+            <label for="destino">Hacia</label>
+            <input id="destino" name="destino" type="text" placeholder="Ej: Guayaquil" required />
+          </div>
+        </div>
+
+        <!-- Fechas -->
+        <div class="grid-2">
+          <div class="campo">
+            <label for="salida">Fecha de salida</label>
+            <input id="salida" name="salida" type="date" required />
+          </div>
+          <div class="campo" id="campoRetorno" hidden>
+            <label for="retorno">Fecha de retorno</label>
+            <input id="retorno" name="retorno" type="date" />
+          </div>
+        </div>
+
+        <!-- Clase -->
+        <div class="campo">
+          <label for="clase">Clase</label>
+          <select id="clase" name="clase" required>
+            <option value="económica">Económica</option>
+            <option value="ejecutiva">Ejecutiva</option>
+            <option value="primera">Primera</option>
+          </select>
+        </div>
+
+        <!-- Botón reservar -->
+        <button type="button" id="btnReservar" class="btn">Reservar</button>
+      </form>
+    </section>
+
+    <!-- DETALLE DEL VUELO (pantalla 2) -->
+    <section id="detalleVuelo" class="detalle" aria-live="polite" hidden>
+      <h2>Detalles de tu vuelo</h2>
+      <div id="infoVuelo" class="tarjeta"></div>
+      <button type="button" id="btnVolver" class="btn-secundario">Volver al inicio</button>
+    </section>
+  </main>
+
+  <!-- MODAL DE CONFIRMACIÓN -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="tituloModal" hidden>
+    <div class="modal-contenido">
+      <h3 id="tituloModal">¿Confirmar reserva?</h3>
+      <p>Revisa que los datos sean correctos antes de continuar.</p>
+      <div class="fila-botones">
+        <button type="button" id="confirmar" class="btn">Sí, confirmar</button>
+        <button type="button" id="cancelar" class="btn-outline">No, revisar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conectamos el JS -->
+ <script src="../JS/script.js"></script>
+</body>
+</html>

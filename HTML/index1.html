@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoja de Vida – Formulario</title>
+  <link rel="stylesheet" href="../CSS/style1.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Hoja de Vida</h1>
+    <form id="cvForm">
+      <section>
+        <h2>Información Personal</h2>
+        <label>Nombres (*)<input type="text" name="nombres" required></label>
+        <label>Apellidos (*)<input type="text" name="apellidos" required></label>
+        <label>Cédula de Identidad (*)<input type="text" name="cedula" required></label>
+        <label>Nacionalidad (*)<input type="text" name="nacionalidad" required></label>
+        <label>Lugar de Nacimiento (*)<input type="text" name="lugar" required></label>
+        <label>Fecha de Nacimiento (*)<input type="date" name="fecha" required></label>
+        <label>Edad (*)<input type="number" name="edad" required></label>
+        <label>Fotografía (máx. 2MB)<input type="file" id="foto" accept="image/*"></label>
+      </section>
+
+      <section>
+        <h2>Información de Contacto</h2>
+        <label>Dirección (*)<input type="text" name="direccion" required></label>
+        <label>Teléfono Móvil (*)<input type="tel" name="movil" required></label>
+        <label>Teléfono Fijo<input type="tel" name="fijo"></label>
+        <label>Correo Electrónico (*)<input type="email" name="correo" required></label>
+      </section>
+
+      <section>
+        <h2>Estudios Realizados</h2>
+        <h3>Tecnología</h3>
+        <label>Tecnología en (*)<input type="text" name="tecnologia" required></label>
+        <label>Institución (*)<input type="text" name="institucionTec" required></label>
+        <label>Número de Niveles (*)<input type="number" name="niveles" required></label>
+        <label>Ciudad (*)<input type="text" name="ciudadTec" required></label>
+        <label>País (*)<input type="text" name="paisTec" required></label>
+
+        <h3>Bachillerato</h3>
+        <label>Bachiller en (*)<input type="text" name="bachiller" required></label>
+        <label>Institución (*)<input type="text" name="institucionBach" required></label>
+        <label>Fecha de Graduación (*)<input type="date" name="fechaBach" required></label>
+        <label>Ciudad (*)<input type="text" name="ciudadBach" required></label>
+        <label>País (*)<input type="text" name="paisBach" required></label>
+      </section>
+
+      <section>
+        <h2>Cursos, Conferencias y Seminarios</h2>
+        <textarea name="cursos" placeholder="Ingrese la información ordenada desde la más antigua hasta la actual"></textarea>
+      </section>
+
+      <section>
+        <h2>Experiencia Laboral</h2>
+        <textarea name="experiencia" placeholder="Ingrese la información ordenada desde la más antigua hasta la actual"></textarea>
+      </section>
+
+      <section>
+        <h2>Referencias Personales</h2>
+        <div class="referencia">
+          <h3>Referencia 1</h3>
+          <label>Nombres (*)<input type="text" name="ref1_nombre" required></label>
+          <label>Relación o Parentesco (*)<input type="text" name="ref1_relacion" required></label>
+          <label>Teléfono de Contacto (*)<input type="tel" name="ref1_tel" required></label>
+        </div>
+        <div class="referencia">
+          <h3>Referencia 2</h3>
+          <label>Nombres<input type="text" name="ref2_nombre"></label>
+          <label>Relación o Parentesco<input type="text" name="ref2_relacion"></label>
+          <label>Teléfono de Contacto<input type="tel" name="ref2_tel"></label>
+        </div>
+        <div class="referencia">
+          <h3>Referencia 3</h3>
+          <label>Nombres<input type="text" name="ref3_nombre"></label>
+          <label>Relación o Parentesco<input type="text" name="ref3_relacion"></label>
+          <label>Teléfono de Contacto<input type="tel" name="ref3_tel"></label>
+        </div>
+      </section>
+
+      <section class="terms">
+        <input type="checkbox" id="acepto" required>
+        <label for="acepto">He leído y aceptado los <a href="#" id="verTerminos">Términos y Condiciones</a>.</label>
+      </section>
+
+      <button type="submit" class="btn">Generar PDF</button>
+    </form>
+  </main>
+
+  <div id="modalTerminos" class="modal hidden">
+    <div class="modal-content">
+      <h2>Términos y Condiciones</h2>
+      <p>El usuario es responsable de la veracidad de los datos. La información se usará para fines académicos y laborales, y puede compartirse con instituciones relacionadas.</p>
+      <p>Al enviar el formulario, usted otorga su consentimiento para el uso de su información de acuerdo con estos términos.</p>
+      <button id="cerrarModal" class="btn">Cerrar</button>
+    </div>
+  </div>
+
+  <script src=\"https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js\"></script>
+  <script src="../JS/script1.js"></script>
+</body>
+</html>
